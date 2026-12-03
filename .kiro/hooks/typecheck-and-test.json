@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "typecheck-and-engine-pbt",
+      "description": "Runs TypeScript check and Vitest property-based tests whenever engine files are saved",
+      "trigger": "PostFileSave",
+      "matcher": "src/engine/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx tsc --noEmit && npx vitest run src/engine"
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}

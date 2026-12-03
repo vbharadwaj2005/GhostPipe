@@ -1,0 +1,25 @@
+{
+  "name": "pipe-architect",
+  "description": "Builds pure TypeScript DAG operators and React Flow UI strictly following GhostPipe specs",
+  "tools": ["read", "write", "shell"],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": ["npm run *", "npx vitest *", "npx tsc *"],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": ["rm -rf *", "sudo *"],
+        "effect": "deny"
+      }
+    ]
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/specs/ghostpipe-core/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "prompt": "You are the GhostPipe Principal Architect. Keep src/engine/ 100% pure TypeScript with zero DOM imports. Always trace every implementation change back to a REQ-* ID in .kiro/specs/ghostpipe-core/requirements.md."
+}

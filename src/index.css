@@ -1,0 +1,319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * NOTE: Google Fonts are loaded via <link> in index.html, NOT here.
+ * @import inside CSS is render-blocking — it delays the first paint.
+ * The preconnect + stylesheet link tags in HTML allow the browser to
+ * fetch fonts in parallel with the page parse.
+ */
+
+/* ------------------------------------------------------------------ */
+/* CSS custom properties — Halloween palette                            */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --void:      #050508;
+  --crypt:     #0d0d14;
+  --grave:     #13131e;
+  --shadow:    #1a1a2a;
+  --purple:    #8a2be2;
+  --glow:      #c084fc;
+  --orange:    #ff6400;
+  --blood:     #cc0000;
+  --slime:     #39ff14;
+  --wire:      #00e5ff;
+  --bone:      #e8e0d0;
+  --ash:       #8a8a9a;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base reset                                                            */
+/* ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--void);
+  color: var(--bone);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/* Global :focus-visible ring — WCAG 2.1 AA keyboard navigation        */
+/* Applied to every interactive element that doesn't define its own.   */
+/* Button component defines its own ring via CVA; this covers the rest  */
+/* (inputs, selects, anchors, custom interactive elements).             */
+/* ------------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Remove outline for mouse users — only show for keyboard */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Background — night sky with subtle moon glow                         */
+/* ------------------------------------------------------------------ */
+.ghost-canvas {
+  background-color: var(--void) !important;
+  background-image:
+    radial-gradient(ellipse 400px 300px at 85% 10%, rgba(138,43,226,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 30% at 50% 110%, rgba(13,13,20,0.9) 0%, transparent 60%);
+}
+
+.ghost-canvas .react-flow__background {
+  opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------ */
+/* React Flow — wires as ectoplasm streams                              */
+/* ------------------------------------------------------------------ */
+.react-flow__edge-path {
+  stroke: var(--wire) !important;
+  stroke-width: 2px;
+  /* filter: drop-shadow is GPU-composited — safe to animate */
+  filter: drop-shadow(0 0 4px rgba(0,229,255,0.5));
+  transition: stroke 0.2s ease, filter 0.2s ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--glow) !important;
+  filter: drop-shadow(0 0 8px rgba(192,132,252,0.8));
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke: var(--wire) !important;
+  filter: drop-shadow(0 0 6px rgba(0,229,255,0.9));
+  stroke-dasharray: 8 4;
+  animation: wire-flow 0.8s linear infinite;
+}
+
+@keyframes wire-flow {
+  0%   { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.react-flow__edge-textbg { fill: var(--crypt) !important; }
+.react-flow__edge-text   { fill: var(--bone) !important; font-size: 10px; }
+
+.react-flow__connection-path {
+  stroke: var(--orange) !important;
+  stroke-width: 2px;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 6px rgba(255,100,0,0.8));
+  animation: wire-flow 0.6s linear infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* React Flow — node handles                                            */
+/* ------------------------------------------------------------------ */
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--wire) !important;
+  border: 2px solid var(--void) !important;
+  border-radius: 50% !important;
+  /* transform is GPU-composited — safe */
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.react-flow__handle:hover {
+  background: var(--glow) !important;
+  transform: scale(1.4);
+  filter: drop-shadow(0 0 6px rgba(192,132,252,0.9));
+}
+
+.react-flow__handle.react-flow__handle-connecting {
+  background: var(--orange) !important;
+  filter: drop-shadow(0 0 6px rgba(255,100,0,0.9));
+}
+
+/* ------------------------------------------------------------------ */
+/* React Flow — controls panel                                          */
+/* ------------------------------------------------------------------ */
+.react-flow__controls {
+  background: var(--crypt) !important;
+  border: 1px solid rgba(138,43,226,0.3) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 16px rgba(138,43,226,0.2) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--crypt) !important;
+  border-bottom: 1px solid rgba(138,43,226,0.15) !important;
+  color: var(--ash) !important;
+  fill: var(--ash) !important;
+  transition: background 0.1s ease, color 0.1s ease !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--shadow) !important;
+  color: var(--orange) !important;
+  fill: var(--orange) !important;
+}
+
+.react-flow__controls-button:focus-visible {
+  outline: 2px solid var(--orange) !important;
+  outline-offset: -2px !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* React Flow — minimap                                                 */
+/* ------------------------------------------------------------------ */
+.react-flow__minimap {
+  background: var(--crypt) !important;
+  border: 1px solid rgba(138,43,226,0.3) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 12px rgba(138,43,226,0.2) !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(5,5,8,0.7) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* React Flow — selection box                                           */
+/* ------------------------------------------------------------------ */
+.react-flow__nodesselection-rect,
+.react-flow__selection {
+  background: rgba(138,43,226,0.06) !important;
+  border: 1px dashed rgba(138,43,226,0.5) !important;
+  border-radius: 4px !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbars                                                            */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--shadow); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(138,43,226,0.4); }
+
+/* ------------------------------------------------------------------ */
+/* Input focus — candle flicker (overrides :focus-visible for inputs)  */
+/* ------------------------------------------------------------------ */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(255,100,0,0.5), 0 0 10px rgba(255,100,0,0.2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Running node — GPU-composited opacity pulse                          */
+/* Never animate box-shadow (paint) or top/left (layout).              */
+/* ------------------------------------------------------------------ */
+.node-running-pulse {
+  animation: pulse-opacity 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-opacity {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utility — line clamp                                                 */
+/* ------------------------------------------------------------------ */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Halloween ambient particles — decorative, pointer-events:none        */
+/* ------------------------------------------------------------------ */
+.halloween-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.halloween-particles::before,
+.halloween-particles::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0;
+  animation: ember 3s ease-in-out infinite;
+}
+
+.halloween-particles::before {
+  top: 80%;
+  left: 20%;
+  animation-delay: 1s;
+  box-shadow:
+    0 0 4px var(--orange),
+    40px -60px 0 rgba(255,100,0,0.6),
+    80px -30px 0 rgba(138,43,226,0.5),
+    120px -80px 0 rgba(0,229,255,0.4),
+    -40px -50px 0 rgba(255,100,0,0.3);
+}
+
+.halloween-particles::after {
+  top: 70%;
+  left: 70%;
+  animation-delay: 0.5s;
+  box-shadow:
+    0 0 4px var(--glow),
+    -60px -40px 0 rgba(192,132,252,0.5),
+    30px -70px 0 rgba(255,100,0,0.4),
+    -80px -20px 0 rgba(0,229,255,0.3);
+}
+
+@keyframes ember {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+  20%       { opacity: 0.8; }
+  80%       { opacity: 0.4; transform: translateY(-40px) scale(0.6); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Node card — hover brightness                                          */
+/* ------------------------------------------------------------------ */
+.spooky-node:hover {
+  filter: brightness(1.08);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tombstone card                                                        */
+/* ------------------------------------------------------------------ */
+.tombstone-card {
+  background-image:
+    radial-gradient(ellipse at top, rgba(138,43,226,0.06) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.01) 0%, transparent 100%);
+}
+
+.tombstone-card:hover {
+  background-image:
+    radial-gradient(ellipse at top, rgba(255,100,0,0.08) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Running wire state                                                    */
+/* ------------------------------------------------------------------ */
+.wire-active .react-flow__edge-path {
+  stroke: var(--slime) !important;
+  filter: drop-shadow(0 0 8px rgba(57,255,20,0.8));
+}

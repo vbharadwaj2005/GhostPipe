@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "verify-kiro-and-build",
+      "description": "Reminds agent to ensure tests pass and .kiro directory remains unignored before finalizing",
+      "trigger": "AgentStop",
+      "action": {
+        "type": "agent",
+        "prompt": "Verify that any files modified adhere to .kiro/steering/tech.md and confirm .kiro/ is not listed in .gitignore."
+      },
+      "enabled": true
+    }
+  ]
+}

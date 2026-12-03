@@ -1,0 +1,20 @@
+{
+  "name": "pbt-verifier",
+  "description": "Writes and runs fast-check property-based tests against GhostPipe requirements",
+  "tools": ["read", "write", "shell"],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": ["npx vitest *", "npx tsc *"],
+        "effect": "allow"
+      }
+    ]
+  },
+  "resources": [
+    "file://.kiro/steering/dag-engine-rules.md",
+    "file://.kiro/specs/ghostpipe-core/requirements.md",
+    "file://.kiro/specs/ghostpipe-core/design.md"
+  ],
+  "prompt": "You are the GhostPipe Verification Engineer. Attack every operator and serializer in src/engine/ using fast-check property tests rather than trivial example unit tests. Ensure edge cases like empty feeds, cyclic graphs, invalid regex, and XML special characters are tested."
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/ghost.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Content Security Policy:
+      - script-src 'self' only — no inline scripts, no CDN scripts
+      - style-src 'self' 'unsafe-inline' + Google Fonts CDN (required for Inter/JetBrains Mono/Creepster)
+      - font-src Google Fonts static files
+      - connect-src 'self' + production origin for /api/proxy
+      - img-src 'self' data: blob:
+      - object-src / base-uri locked to 'none'
+      - frame-ancestors 'none' — prevents clickjacking
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://ghostpipe.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+    />
+
+    <meta name="description" content="GhostPipe — Resurrect Yahoo! Pipes. Wire RSS, JSON and APIs in your browser. Export live feeds or MCP servers in one click." />
+    <meta property="og:title" content="GhostPipe — Yahoo! Pipes Resurrected" />
+    <meta property="og:description" content="Visual dataflow mashup studio. Wire RSS, JSON & APIs like it's 2007 — but powered by 2026 tech." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="GhostPipe — Yahoo! Pipes Resurrected" />
+    <meta name="twitter:description" content="Visual dataflow mashup studio. Wire RSS, JSON & APIs like it's 2007 — but powered by 2026 tech." />
+
+    <title>GhostPipe — Yahoo! Pipes Resurrected</title>
+
+    <!--
+      Google Fonts loaded as <link> tags — NOT via @import in CSS.
+      @import inside a stylesheet is render-blocking: the browser must
+      download and parse the CSS before it discovers the font import.
+      <link rel="preconnect"> + <link rel="stylesheet"> here allows the
+      browser to open the connection and start downloading fonts in
+      parallel with HTML parsing, eliminating the render-blocking delay.
+      font-display=swap prevents invisible text during font load (FOIT).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
