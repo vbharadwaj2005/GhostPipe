@@ -4,22 +4,6 @@ import { resolve } from 'path';
 
 export default defineConfig({
   plugins: [react()],
-  resolve: {
-    alias: {
-      '@engine': resolve(__dirname, 'src/engine'),
-      '@components': resolve(__dirname, 'src/components'),
-      '@data': resolve(__dirname, 'src/data'),
-    },
-  },
-  server: {
-    port: 5173,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3001',
-        changeOrigin: true,
-      },
-    },
-  },
   build: {
     target: 'es2022',
     sourcemap: true,
@@ -30,6 +14,13 @@ export default defineConfig({
           'xml-vendor': ['fast-xml-parser', 'lz-string'],
         },
       },
+    },
+  },
+  resolve: {
+    alias: {
+      '@engine': resolve(__dirname, 'src/engine'),
+      '@components': resolve(__dirname, 'src/components'),
+      '@data': resolve(__dirname, 'src/data'),
     },
   },
 });

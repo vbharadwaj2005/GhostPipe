@@ -8,16 +8,16 @@
     <!--
       Content Security Policy:
       - script-src 'self' only — no inline scripts, no CDN scripts
-      - style-src 'self' 'unsafe-inline' + Google Fonts CDN (required for Inter/JetBrains Mono/Creepster)
+      - style-src 'self' 'unsafe-inline' + Google Fonts CDN
       - font-src Google Fonts static files
-      - connect-src 'self' + production origin for /api/proxy
+      - connect-src 'self' — allows any same-origin requests
       - img-src 'self' data: blob:
-      - object-src / base-uri locked to 'none'
+      - object-src 'none' — blocks plugins
       - frame-ancestors 'none' — prevents clickjacking
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://ghostpipe.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
     />
 
     <meta name="description" content="GhostPipe — Resurrect Yahoo! Pipes. Wire RSS, JSON and APIs in your browser. Export live feeds or MCP servers in one click." />
