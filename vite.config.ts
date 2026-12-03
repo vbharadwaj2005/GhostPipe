@@ -26,7 +26,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
           'flow-vendor': ['@xyflow/react'],
           'xml-vendor': ['fast-xml-parser', 'lz-string'],
         },
