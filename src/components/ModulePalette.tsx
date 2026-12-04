@@ -25,9 +25,10 @@ const CATEGORY_META: Record<string, { label: string; emoji: string; color: strin
 
 interface ModulePaletteProps {
   onAddNode: (type: PipeNodeType) => void;
+  searchQuery?: string;
 }
 
-export function ModulePalette({ onAddNode }: ModulePaletteProps) {
+export function ModulePalette({ onAddNode, searchQuery = '' }: ModulePaletteProps) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
   const onDragStart = useCallback(
@@ -90,37 +91,46 @@ export function ModulePalette({ onAddNode }: ModulePaletteProps) {
             {/* Nodes */}
             {!isCollapsed && (
               <div className="px-2 pb-2 space-y-1">
-                {types.map((type) => {
-                  const meta = NODE_REGISTRY[type];
-                  const Icon = ICONS[meta.iconName] ?? Zap;
+                {types
+                  .filter((type) => {
+                    const meta = NODE_REGISTRY[type];
+                    const searchLower = searchQuery.toLowerCase();
+                    return (
+                      meta.label.toLowerCase().includes(searchLower) ||
+                      meta.category.toLowerCase().includes(searchLower)
+                    );
+                  })
+                  .map((type) => {
+                    const meta = NODE_REGISTRY[type];
+                    const Icon = ICONS[meta.iconName] ?? Zap;
 
-                  return (
-                    <Tooltip key={type} delayDuration={400}>
-                      <TooltipTrigger asChild>
-                        <div
-                          draggable
-                          onDragStart={(e) => onDragStart(e, type)}
-                          onClick={() => onAddNode(type)}
-                          className={cn(
-                            'flex items-center gap-2 px-2.5 py-2 rounded-lg',
-                            'cursor-grab active:cursor-grabbing select-none',
-                            'border border-halloween-bone/8 bg-halloween-grave/80',
-                            'hover:border-halloween-bone/20 hover:bg-halloween-shadow',
-                            'transition-all duration-100 group',
-                          )}
-                        >
-                          <Icon size={12} className={cn('flex-shrink-0 group-hover:scale-110 transition-transform', catMeta?.color)} />
-                          <span className="text-[11px] text-halloween-bone/70 group-hover:text-halloween-bone truncate">
-                            {meta.label}
-                          </span>
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent side="right">
-                        {meta.description}
-                      </TooltipContent>
-                    </Tooltip>
-                  );
-                })}
+                    return (
+                      <Tooltip key={type} delayDuration={400}>
+                        <TooltipTrigger asChild>
+                          <div
+                            draggable
+                            onDragStart={(e) => onDragStart(e, type)}
+                            onClick={() => onAddNode(type)}
+                            className={cn(
+                              'flex items-center gap-2 px-2.5 py-2 rounded-lg',
+                              'cursor-grab active:cursor-grabbing select-none',
+                              'border border-halloween-bone/8 bg-halloween-grave/80',
+                              'hover:border-halloween-bone/20 hover:bg-halloween-shadow',
+                              'transition-all duration-100 group',
+                            )}
+                          >
+                            <Icon size={12} className={cn('flex-shrink-0 group-hover:scale-110 transition-transform', catMeta?.color)} />
+                            <span className="text-[11px] text-halloween-bone/70 group-hover:text-halloween-bone truncate">
+                              {meta.label}
+                            </span>
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent side="right">
+                          {meta.description}
+                        </TooltipContent>
+                      </Tooltip>
+                    );
+                  })}
               </div>
             )}
           </div>

@@ -30,6 +30,20 @@ export const PRESET_CONFIGS: Record<string, PresetConfig> = {
     type: 'rss',
     label: 'GitHub Releases: React',
   },
+  'github-issues-vite': {
+    url: 'https://api.github.com/repos/vitejs/vite/issues?state=open&per_page=30',
+    type: 'json',
+    label: 'GitHub Issues: Vite (Live)',
+    arrayPath: '',
+    mapping: {
+      id: 'id',
+      title: 'title',
+      link: 'html_url',
+      description: 'body',
+      pubDate: 'created_at',
+      author: 'user.login',
+    },
+  },
   'open-meteo-weather': {
     // Open-Meteo current weather JSON for a default location (London)
     url: 'https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current_weather=true&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FLondon&forecast_days=7',

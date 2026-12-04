@@ -254,6 +254,37 @@ export async function executeNode(
         return makeResult(base, items, 0, []);
       }
 
+      case 'source-github-issues': {
+        const cfg = node.data.config as { owner?: string; repo?: string };
+        const owner = cfg.owner ?? '';
+        const repo = cfg.repo ?? '';
+        if (!owner || !repo) {
+          return makeResult(base, [], 0, ['GitHub owner and repo required']);
+        }
+        const url = `https://api.github.com/repos/${owner}/${repo}/issues?state=open&per_page=30`;
+        try {
+          const raw = await fetchAdapter(`/api/proxy?url=${encodeURIComponent(url)}`);
+          const parsed: unknown = JSON.parse(raw);
+          if (!Array.isArray(parsed)) {
+            return makeResult(base, [], 0, ['Unexpected response format from GitHub API']);
+          }
+          const items = (parsed as Record<string, unknown>[]).map((issue) => ({
+            id: String(issue.id),
+            title: String(issue.title ?? '(no title)'),
+            link: String(issue.html_url ?? ''),
+            description: String(issue.body ?? ''),
+            pubDate: String(issue.created_at ?? ''),
+            author: String((issue.user as Record<string, unknown>)?.login ?? ''),
+            source: 'github-issues',
+            raw: issue,
+          }));
+          return makeResult(base, items, 0, []);
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          return makeResult(base, [], 0, [`GitHub fetch failed: ${message}`]);
+        }
+      }
+
       case 'source-preset': {
         const cfg = node.data.config as { preset?: string };
         const preset = cfg.preset ?? '';

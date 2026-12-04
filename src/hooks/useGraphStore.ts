@@ -1,7 +1,7 @@
 // Central graph state — nodes, edges, execution trace, selection.
 // Uses React state only (no Zustand required) for simplicity.
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import {
   type Node,
   type Edge,
@@ -15,6 +15,32 @@ import {
 
 import { PipeGraph, ExecutionTrace, GraphNode, GraphEdge } from '../engine/types.js';
 import { validateGraph, wouldCreateCycle } from '../engine/dag.js';
+
+// ---------------------------------------------------------------------------
+// localStorage persistence for workspace drafts
+// ---------------------------------------------------------------------------
+
+const STORAGE_KEY = 'ghostpipe-v1';
+
+function xyToGraphNode(node: Node): GraphNode {
+  const d = node.data as GraphNode['data'];
+  return {
+    id: node.id,
+    type: (node.type ?? 'source-preset') as GraphNode['type'],
+    position: node.position,
+    data: d,
+  };
+}
+
+function xyToGraphEdge(edge: Edge): GraphEdge {
+  return {
+    id: edge.id,
+    source: edge.source,
+    target: edge.target,
+    sourceHandle: edge.sourceHandle ?? undefined,
+    targetHandle: edge.targetHandle ?? undefined,
+  };
+}
 
 export interface GraphStore {
   nodes: Node[];
@@ -40,35 +66,89 @@ export interface GraphStore {
   updateNodeConfig: (nodeId: string, config: Record<string, unknown>) => void;
 }
 
-function xyToGraphNode(node: Node): GraphNode {
-  const d = node.data as GraphNode['data'];
-  return {
-    id: node.id,
-    type: (node.type ?? 'source-preset') as GraphNode['type'],
-    position: node.position,
-    data: d,
-  };
-}
-
-function xyToGraphEdge(edge: Edge): GraphEdge {
-  return {
-    id: edge.id,
-    source: edge.source,
-    target: edge.target,
-    sourceHandle: edge.sourceHandle ?? undefined,
-    targetHandle: edge.targetHandle ?? undefined,
-  };
-}
-
 export function useGraphStore(): GraphStore {
-  const [nodes, setNodes] = useState<Node[]>([]);
-  const [edges, setEdges] = useState<Edge[]>([]);
+  const [nodes, setNodes] = useState<Node[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.nodes ?? [];
+      }
+    } catch {
+      // Ignore parse errors
+    }
+    return [];
+  });
+  const [edges, setEdges] = useState<Edge[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.edges ?? [];
+      }
+    } catch {
+      // Ignore parse errors
+    }
+    return [];
+  });
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [trace, setTrace] = useState<ExecutionTrace | null>(null);
   const [isRunning, setIsRunning] = useState(false);
-  const [graphName, setGraphName] = useState('My Pipe');
-  const [graphDescription, setGraphDescription] = useState('');
+  const [graphName, setGraphName] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.graphName ?? 'My Pipe';
+      }
+    } catch {
+      // Ignore parse errors
+    }
+    return 'My Pipe';
+  });
+  const [graphDescription, setGraphDescription] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.graphDescription ?? '';
+      }
+    } catch {
+      // Ignore parse errors
+    }
+    return '';
+  });
   const graphIdRef = useRef(`graph-${Date.now()}`);
+
+  // Persist to localStorage on changes
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        nodes,
+        edges,
+        graphName,
+        graphDescription,
+        timestamp: Date.now(),
+      }));
+    } catch {
+      // Ignore storage errors (quota exceeded, etc.)
+    }
+  }, [nodes, edges, graphName, graphDescription]);
+
+  // Load from localStorage on mount (if not already loaded above)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.graphId) {
+          graphIdRef.current = parsed.graphId;
+        }
+      }
+    } catch {
+      // Ignore parse errors
+    }
+  }, []);
 
   const onNodesChange = useCallback((changes: NodeChange[]) => {
     setNodes((nds) => applyNodeChanges(changes, nds));

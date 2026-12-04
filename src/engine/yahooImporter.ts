@@ -202,6 +202,7 @@ function buildNode(
 
 function getLabel(type: PipeNodeType, conf: Record<string, unknown>): string {
   const labels: Record<PipeNodeType, string> = {
+    'source-github-issues': 'GitHub Issues',
     'source-rss': 'Fetch Feed',
     'source-json': 'Fetch JSON',
     'source-preset': 'Preset Feed',

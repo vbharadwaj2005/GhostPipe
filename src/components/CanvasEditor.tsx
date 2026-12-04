@@ -27,7 +27,7 @@ import { importYahooPipes } from '../engine/yahooImporter.js';
 import type { PipeNodeType, FeedItem } from '../engine/types.js';
 import {
   Play, Download, Skull, RotateCcw, Share2, Upload,
-  AlertTriangle, X, Trash2, Zap,
+  AlertTriangle, X, Trash2, Zap, Search, Image,
 } from 'lucide-react';
 
 let nodeIdCounter = 1;
@@ -45,6 +45,7 @@ function CanvasEditorInner() {
   const [showTombstoneModal, setShowTombstoneModal] = useState(false);
   const [outputItems, setOutputItems]             = useState<FeedItem[]>([]);
   const [toast, setToast] = useState<{ message: string; type: 'error' | 'success' | 'info' } | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Toast
   const showToast = useCallback(
@@ -239,6 +240,54 @@ function CanvasEditorInner() {
     [store, showToast]
   );
 
+  // Export canvas as PNG image
+  const handleExportImage = useCallback(async () => {
+    const canvas = document.querySelector('.react-flow__canvas');
+    if (!canvas) {
+      showToast('Canvas not found', 'error');
+      return;
+    }
+
+    try {
+      // Create a temporary canvas to render the SVG
+      const svg = canvas.querySelector('svg');
+      if (!svg) {
+        showToast('Canvas SVG not found', 'error');
+        return;
+      }
+
+      const serializer = new XMLSerializer();
+      const svgString = serializer.serializeToString(svg);
+      const svgData = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
+
+      const img = new window.Image();
+      img.onload = () => {
+        const exportCanvas = document.createElement('canvas');
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) {
+          showToast('Canvas dimensions invalid', 'error');
+          return;
+        }
+        exportCanvas.width = rect.width;
+        exportCanvas.height = rect.height;
+        const ctx = exportCanvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#030305';
+          ctx.fillRect(0, 0, rect.width, rect.height);
+          ctx.drawImage(img, 0, 0);
+          const link = document.createElement('a');
+          link.download = `${store.graphName.replace(/\s+/g, '-')}-ghostpipe.png`;
+          link.href = exportCanvas.toDataURL('image/png');
+          link.click();
+          showToast('Image exported 🖼️', 'success');
+        }
+      };
+      img.src = svgData;
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Export failed', 'error');
+    }
+  }, [store, showToast]);
+
   // Delete selected node
   const handleDeleteSelected = useCallback(() => {
     if (store.selectedNodeId) {
@@ -291,6 +340,18 @@ function CanvasEditorInner() {
           />
 
           <div className="ml-auto flex items-center gap-1.5">
+            {/* Search palette */}
+            <div className="relative hidden md:block">
+              <Search className="absolute left-2.5 top-1.5 h-3 w-3 text-ash" />
+              <input
+                type="text"
+                placeholder="Find node..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-transparent border border-bone-dim/20 rounded px-7 py-1 text-[10px] text-bone placeholder-ash focus:border-orange-dim focus:outline-none w-32 transition-all"
+              />
+            </div>
+
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="sm" onClick={() => setShowTombstoneModal(true)} aria-label="Open Tombstone Gallery">
@@ -317,6 +378,15 @@ function CanvasEditorInner() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Copy a shareable URL with the graph embedded</TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="sm" onClick={handleExportImage} aria-label="Export as image">
+                  <Image size={12} aria-hidden="true" className="text-bone" /> Image
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Export canvas as PNG image</TooltipContent>
             </Tooltip>
 
             <Tooltip>
@@ -378,7 +448,7 @@ function CanvasEditorInner() {
         {/* Main area                                                         */}
         {/* ---------------------------------------------------------------- */}
         <div className="flex flex-1 overflow-hidden" role="main" aria-label="Pipe canvas workspace">
-          <ModulePalette onAddNode={handleAddNode} />
+          <ModulePalette onAddNode={handleAddNode} searchQuery={searchQuery} />
 
           {/* Canvas */}
           <div

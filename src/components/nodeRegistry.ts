@@ -28,6 +28,32 @@ export interface NodeMeta {
 }
 
 export const NODE_REGISTRY: Record<PipeNodeType, NodeMeta> = {
+  'source-github-issues': {
+    type: 'source-github-issues',
+    label: 'GitHub Repo Issues',
+    category: 'source',
+    color: 'bg-indigo-950',
+    borderColor: 'border-indigo-500',
+    iconName: 'GitPullRequest',
+    description: 'Fetch open issues from any GitHub repo. Requires CORS proxy.',
+    fields: [
+      {
+        key: 'owner',
+        label: 'GitHub Owner',
+        type: 'text',
+        placeholder: 'vitejs',
+      },
+      {
+        key: 'repo',
+        label: 'Repo Name',
+        type: 'text',
+        placeholder: 'vite',
+      },
+    ],
+    maxInputs: 0,
+    maxOutputs: 1,
+  },
+
   'source-rss': {
     type: 'source-rss',
     label: 'Fetch Feed',
@@ -310,7 +336,7 @@ export const NODE_REGISTRY: Record<PipeNodeType, NodeMeta> = {
 };
 
 export const NODE_CATEGORIES = {
-  source: ['source-preset', 'source-rss', 'source-json'] as PipeNodeType[],
+  source: ['source-github-issues', 'source-preset', 'source-rss', 'source-json'] as PipeNodeType[],
   operator: ['op-filter', 'op-regex', 'op-unique', 'op-sort', 'op-truncate'] as PipeNodeType[],
   combiner: ['comb-union'] as PipeNodeType[],
   output: ['output-pipe'] as PipeNodeType[],

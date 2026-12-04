@@ -29,7 +29,7 @@ const FILTER_OPERATORS = [
   { value: 'lt',           label: 'less than' },
 ];
 
-const FILTER_FIELDS = ['title', 'description', 'link', 'author', 'pubDate'];
+const FILTER_FIELDS = ['title', 'description', 'link', 'author', 'pubDate', 'source'];
 
 const CATEGORY_EMOJI: Record<string, string> = {
   source: '🕷️', operator: '⚗️', combiner: '🕸️', output: '💀',

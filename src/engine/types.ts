@@ -17,6 +17,7 @@ export type PipeNodeType =
   | 'source-rss'
   | 'source-json'
   | 'source-preset'
+  | 'source-github-issues'
   | 'op-filter'
   | 'op-regex'
   | 'op-unique'
@@ -157,6 +158,7 @@ export type PresetName =
   | 'arxiv-cs-ai'
   | 'github-releases-vite'
   | 'github-releases-react'
+  | 'github-issues-vite'
   | 'open-meteo-weather';
 
 export interface SourcePresetConfig {

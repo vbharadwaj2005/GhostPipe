@@ -89,6 +89,68 @@ const TECH_RADAR: PipeGraph = {
 };
 
 // ---------------------------------------------------------------------------
+// Preset 1: GitHub Issue Triage (NEW - 2009-style)
+// GitHub Vite issues → Filter by keyword → Dedupe → Sort by date
+// ---------------------------------------------------------------------------
+
+const GITHUB_TRIAGE: PipeGraph = {
+  id: 'preset-github-triage',
+  name: 'GitHub Issue Triage',
+  description: 'Monitor GitHub issues with keyword filtering. Fetches from Vite repo, filters, deduplicates, and sorts.',
+  nodes: [
+    {
+      id: 'gt-github',
+      type: 'source-github-issues',
+      position: { x: 180, y: 60 },
+      data: {
+        label: 'GitHub: Vite Issues',
+        config: { owner: 'vitejs', repo: 'vite' },
+      },
+    },
+    {
+      id: 'gt-filter',
+      type: 'op-filter',
+      position: { x: 180, y: 200 },
+      data: {
+        label: 'Filter: bug / feature',
+        config: {
+          rules: [
+            { field: 'title', operator: 'contains', value: 'bug' },
+            { field: 'title', operator: 'contains', value: 'feature' },
+          ],
+          logic: 'OR',
+          mode: 'include',
+        },
+      },
+    },
+    {
+      id: 'gt-unique',
+      type: 'op-unique',
+      position: { x: 180, y: 340 },
+      data: { label: 'Deduplicate by title', config: { field: 'title', caseInsensitive: true } },
+    },
+    {
+      id: 'gt-sort',
+      type: 'op-sort',
+      position: { x: 180, y: 480 },
+      data: { label: 'Sort: newest first', config: { field: 'pubDate', direction: 'desc' } },
+    },
+    {
+      id: 'gt-output',
+      type: 'output-pipe',
+      position: { x: 180, y: 620 },
+      data: { label: 'Pipe Output', config: {} },
+    },
+  ],
+  edges: [
+    { id: 'gt-e1', source: 'gt-github', target: 'gt-filter' },
+    { id: 'gt-e2', source: 'gt-filter', target: 'gt-unique' },
+    { id: 'gt-e3', source: 'gt-unique', target: 'gt-sort' },
+    { id: 'gt-e4', source: 'gt-sort', target: 'gt-output' },
+  ],
+};
+
+// ---------------------------------------------------------------------------
 // Preset 2: Ghost Release Watch
 // GitHub Vite + React releases → Union → Sort
 // ---------------------------------------------------------------------------
@@ -282,6 +344,15 @@ const YAHOO_TOMBSTONE: PipeGraph = {
 // ---------------------------------------------------------------------------
 
 export const TOMBSTONE_PRESETS: TombstonePreset[] = [
+  {
+    id: 'github-triage',
+    name: 'GitHub Issue Triage',
+    tagline: 'GitHub issues → filter → dedupe → sort',
+    description: 'Monitor GitHub issues with keyword filtering. Fetches from Vite repo, filters for bug/feature keywords, deduplicates, and sorts newest first.',
+    emoji: '🐛',
+    year: '2009-style',
+    graph: GITHUB_TRIAGE,
+  },
   {
     id: 'tech-radar',
     name: '2007 Tech Radar',
