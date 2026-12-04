@@ -3,30 +3,40 @@
 @tailwind utilities;
 
 /*
- * NOTE: Google Fonts are loaded via <link> in index.html, NOT here.
- * @import inside CSS is render-blocking — it delays the first paint.
- * The preconnect + stylesheet link tags in HTML allow the browser to
- * fetch fonts in parallel with the page parse.
+ * GhostPipe — Halloween/Graveyard aesthetic
+ * Imperfect, hand-crafted, with texture and character
  */
 
 /* ------------------------------------------------------------------ */
-/* CSS custom properties — Halloween palette                            */
+/* CSS custom properties — Haunted palette                             */
 /* ------------------------------------------------------------------ */
 :root {
   color-scheme: dark;
 
-  --void:      #050508;
-  --crypt:     #0d0d14;
-  --grave:     #13131e;
-  --shadow:    #1a1a2a;
-  --purple:    #8a2be2;
-  --glow:      #c084fc;
-  --orange:    #ff6400;
-  --blood:     #cc0000;
-  --slime:     #39ff14;
-  --wire:      #00e5ff;
-  --bone:      #e8e0d0;
-  --ash:       #8a8a9a;
+  /* Core graveyard colors */
+  --void:         #020203;
+  --crypt:        #07070a;
+  --grave:        #0e0e14;
+  --shadow:       #15151b;
+  --purple:       #581c87;
+  --purple-dim:   #3b0764;
+  --glow:         #86198f;
+  --orange:       #9a3412;
+  --orange-dim:   #7c2d12;
+  --blood:        #7f1d1d;
+  --slime:        #365314;
+  --wire:         #0e7490;
+  --bone:         #d4d4d8;
+  --bone-dim:     #a1a1aa;
+  --ash:          #52525b;
+  --tombstone:    #e5e5e5;
+  --tombstone-dim:#b4b4b9;
+
+  /* Ghostly glows — subtle, not neon */
+  --purple-glow:  rgba(135, 24, 135, 0.18);
+  --orange-glow:  rgba(154, 52, 18, 0.15);
+  --slime-glow:   rgba(54, 83, 20, 0.15);
+  --blood-glow:   rgba(127, 29, 29, 0.15);
 }
 
 /* ------------------------------------------------------------------ */
@@ -45,98 +55,98 @@ html, body, #root {
 }
 
 /* ------------------------------------------------------------------ */
-/* Global :focus-visible ring — WCAG 2.1 AA keyboard navigation        */
-/* Applied to every interactive element that doesn't define its own.   */
-/* Button component defines its own ring via CVA; this covers the rest  */
-/* (inputs, selects, anchors, custom interactive elements).             */
+/* Global :focus-visible ring                                            */
 /* ------------------------------------------------------------------ */
 :focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
-/* Remove outline for mouse users — only show for keyboard */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
 /* ------------------------------------------------------------------ */
-/* Background — night sky with subtle moon glow                         */
+/* Background — haunted graveyard                                       */
 /* ------------------------------------------------------------------ */
 .ghost-canvas {
   background-color: var(--void) !important;
   background-image:
-    radial-gradient(ellipse 400px 300px at 85% 10%, rgba(138,43,226,0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 100% 30% at 50% 110%, rgba(13,13,20,0.9) 0%, transparent 60%);
+    radial-gradient(circle at 80% 15%, rgba(154, 52, 18, 0.05) 0%, transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(88, 28, 135, 0.04) 0%, transparent 45%),
+    repeating-linear-gradient(45deg, var(--void) 0, var(--void) 1px, transparent 1px, transparent 22px),
+    radial-gradient(circle at 50% 100%, var(--crypt) 0%, transparent 75%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 300px;
 }
 
 .ghost-canvas .react-flow__background {
-  opacity: 0.6;
+  opacity: 0.4;
 }
 
 /* ------------------------------------------------------------------ */
-/* React Flow — wires as ectoplasm streams                              */
+/* React Flow — wires as faint ectoplasm                                */
 /* ------------------------------------------------------------------ */
 .react-flow__edge-path {
   stroke: var(--wire) !important;
-  stroke-width: 2px;
-  /* filter: drop-shadow is GPU-composited — safe to animate */
-  filter: drop-shadow(0 0 4px rgba(0,229,255,0.5));
+  stroke-width: 1.5px;
+  stroke-opacity: 0.85;
+  filter: drop-shadow(0 0 2px rgba(14, 116, 144, 0.4));
   transition: stroke 0.2s ease, filter 0.2s ease;
 }
 
 .react-flow__edge.selected .react-flow__edge-path,
 .react-flow__edge:hover .react-flow__edge-path {
   stroke: var(--glow) !important;
-  filter: drop-shadow(0 0 8px rgba(192,132,252,0.8));
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(134, 25, 143, 0.6));
 }
 
 .react-flow__edge.animated .react-flow__edge-path {
   stroke: var(--wire) !important;
-  filter: drop-shadow(0 0 6px rgba(0,229,255,0.9));
-  stroke-dasharray: 8 4;
+  stroke-opacity: 0.9;
+  filter: drop-shadow(0 0 3px rgba(14, 116, 144, 0.5));
+  stroke-dasharray: 5 3;
   animation: wire-flow 0.8s linear infinite;
 }
 
 @keyframes wire-flow {
-  0%   { stroke-dashoffset: 24; }
+  0%   { stroke-dashoffset: 15; }
   100% { stroke-dashoffset: 0; }
 }
 
 .react-flow__edge-textbg { fill: var(--crypt) !important; }
-.react-flow__edge-text   { fill: var(--bone) !important; font-size: 10px; }
+.react-flow__edge-text   { fill: var(--bone) !important; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
 
 .react-flow__connection-path {
   stroke: var(--orange) !important;
-  stroke-width: 2px;
-  stroke-dasharray: 6 3;
-  filter: drop-shadow(0 0 6px rgba(255,100,0,0.8));
-  animation: wire-flow 0.6s linear infinite;
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.8;
+  filter: drop-shadow(0 0 3px rgba(154, 52, 18, 0.5));
 }
 
 /* ------------------------------------------------------------------ */
 /* React Flow — node handles                                            */
 /* ------------------------------------------------------------------ */
 .react-flow__handle {
-  width: 10px !important;
-  height: 10px !important;
+  width: 9px !important;
+  height: 9px !important;
   background: var(--wire) !important;
-  border: 2px solid var(--void) !important;
+  border: 1.5px solid var(--void) !important;
   border-radius: 50% !important;
-  /* transform is GPU-composited — safe */
-  transition: transform 0.1s ease, filter 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
 }
 
 .react-flow__handle:hover {
   background: var(--glow) !important;
-  transform: scale(1.4);
-  filter: drop-shadow(0 0 6px rgba(192,132,252,0.9));
+  transform: scale(1.2);
+  box-shadow: 0 0 5px rgba(134, 25, 143, 0.6);
 }
 
 .react-flow__handle.react-flow__handle-connecting {
   background: var(--orange) !important;
-  filter: drop-shadow(0 0 6px rgba(255,100,0,0.9));
+  box-shadow: 0 0 4px rgba(154, 52, 18, 0.5);
 }
 
 /* ------------------------------------------------------------------ */
@@ -144,22 +154,22 @@ html, body, #root {
 /* ------------------------------------------------------------------ */
 .react-flow__controls {
   background: var(--crypt) !important;
-  border: 1px solid rgba(138,43,226,0.3) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 0 16px rgba(138,43,226,0.2) !important;
+  border: 1px solid rgba(134, 25, 143, 0.2) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
   overflow: hidden;
 }
 
 .react-flow__controls-button {
   background: var(--crypt) !important;
-  border-bottom: 1px solid rgba(138,43,226,0.15) !important;
+  border-bottom: 1px solid rgba(134, 25, 143, 0.15) !important;
   color: var(--ash) !important;
   fill: var(--ash) !important;
   transition: background 0.1s ease, color 0.1s ease !important;
 }
 
 .react-flow__controls-button:hover {
-  background: var(--shadow) !important;
+  background: rgba(134, 25, 143, 0.1) !important;
   color: var(--orange) !important;
   fill: var(--orange) !important;
 }
@@ -178,13 +188,13 @@ html, body, #root {
 /* ------------------------------------------------------------------ */
 .react-flow__minimap {
   background: var(--crypt) !important;
-  border: 1px solid rgba(138,43,226,0.3) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 0 12px rgba(138,43,226,0.2) !important;
+  border: 1px solid rgba(134, 25, 143, 0.2) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4) !important;
 }
 
 .react-flow__minimap-mask {
-  fill: rgba(5,5,8,0.7) !important;
+  fill: rgba(2, 2, 3, 0.8) !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -192,38 +202,37 @@ html, body, #root {
 /* ------------------------------------------------------------------ */
 .react-flow__nodesselection-rect,
 .react-flow__selection {
-  background: rgba(138,43,226,0.06) !important;
-  border: 1px dashed rgba(138,43,226,0.5) !important;
-  border-radius: 4px !important;
+  background: rgba(88, 28, 135, 0.08) !important;
+  border: 1px dashed rgba(134, 25, 143, 0.4) !important;
+  border-radius: 3px !important;
 }
 
 /* ------------------------------------------------------------------ */
 /* Scrollbars                                                            */
 /* ------------------------------------------------------------------ */
-::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: var(--void); }
-::-webkit-scrollbar-thumb { background: var(--shadow); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(138,43,226,0.4); }
+::-webkit-scrollbar-thumb { background: var(--ash); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple); }
 
 /* ------------------------------------------------------------------ */
-/* Input focus — candle flicker (overrides :focus-visible for inputs)  */
+/* Input focus                                                            */
 /* ------------------------------------------------------------------ */
 input:focus, textarea:focus, select:focus {
   outline: none;
-  box-shadow: 0 0 0 1px rgba(255,100,0,0.5), 0 0 10px rgba(255,100,0,0.2);
+  box-shadow: 0 0 0 1px rgba(154, 52, 18, 0.35), 0 0 6px rgba(154, 52, 18, 0.1);
 }
 
 /* ------------------------------------------------------------------ */
-/* Running node — GPU-composited opacity pulse                          */
-/* Never animate box-shadow (paint) or top/left (layout).              */
+/* Running node — subtle pulse                                          */
 /* ------------------------------------------------------------------ */
 .node-running-pulse {
-  animation: pulse-opacity 1.8s ease-in-out infinite;
+  animation: pulse-opacity 2s ease-in-out infinite;
 }
 
 @keyframes pulse-opacity {
   0%, 100% { opacity: 1; }
-  50%       { opacity: 0.6; }
+  50%       { opacity: 0.7; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -237,7 +246,7 @@ input:focus, textarea:focus, select:focus {
 }
 
 /* ------------------------------------------------------------------ */
-/* Halloween ambient particles — decorative, pointer-events:none        */
+/* Ambient particles — subtle embers                                    */
 /* ------------------------------------------------------------------ */
 .halloween-particles {
   position: fixed;
@@ -251,63 +260,61 @@ input:focus, textarea:focus, select:focus {
 .halloween-particles::after {
   content: '';
   position: absolute;
-  width: 2px;
-  height: 2px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: var(--orange);
   opacity: 0;
-  animation: ember 3s ease-in-out infinite;
+  animation: ember 5s ease-in-out infinite;
 }
 
 .halloween-particles::before {
-  top: 80%;
-  left: 20%;
+  top: 82%;
+  left: 22%;
   animation-delay: 1s;
   box-shadow:
-    0 0 4px var(--orange),
-    40px -60px 0 rgba(255,100,0,0.6),
-    80px -30px 0 rgba(138,43,226,0.5),
-    120px -80px 0 rgba(0,229,255,0.4),
-    -40px -50px 0 rgba(255,100,0,0.3);
+    0 0 3px var(--orange),
+    45px -65px 0 rgba(154,52,18,0.4),
+    -35px -55px 0 rgba(134,25,143,0.3),
+    85px -40px 0 rgba(14,116,144,0.25),
+    -55px -75px 0 rgba(127,29,29,0.2);
 }
 
 .halloween-particles::after {
-  top: 70%;
-  left: 70%;
-  animation-delay: 0.5s;
+  top: 72%;
+  left: 75%;
+  animation-delay: 0.8s;
   box-shadow:
-    0 0 4px var(--glow),
-    -60px -40px 0 rgba(192,132,252,0.5),
-    30px -70px 0 rgba(255,100,0,0.4),
-    -80px -20px 0 rgba(0,229,255,0.3);
+    0 0 3px var(--glow),
+    -65px -50px 0 rgba(88,28,135,0.35),
+    35px -65px 0 rgba(154,52,18,0.25),
+    -85px -35px 0 rgba(14,116,144,0.2);
 }
 
 @keyframes ember {
   0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
-  20%       { opacity: 0.8; }
-  80%       { opacity: 0.4; transform: translateY(-40px) scale(0.6); }
+  30%       { opacity: 0.7; }
+  70%       { opacity: 0.35; transform: translateY(-60px) scale(0.7); }
 }
 
 /* ------------------------------------------------------------------ */
-/* Node card — hover brightness                                          */
+/* Node card — subtle hover                                            */
 /* ------------------------------------------------------------------ */
 .spooky-node:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.05);
 }
 
 /* ------------------------------------------------------------------ */
-/* Tombstone card                                                        */
+/* Tombstone card                                                       */
 /* ------------------------------------------------------------------ */
 .tombstone-card {
-  background-image:
-    radial-gradient(ellipse at top, rgba(138,43,226,0.06) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,0.01) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+  border: 1px solid rgba(229, 229, 229, 0.1);
 }
 
 .tombstone-card:hover {
-  background-image:
-    radial-gradient(ellipse at top, rgba(255,100,0,0.08) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(154, 52, 18, 0.05) 0%, rgba(255,255,255,0) 100%);
+  border-color: rgba(154, 52, 18, 0.2);
 }
 
 /* ------------------------------------------------------------------ */
@@ -315,5 +322,108 @@ input:focus, textarea:focus, select:focus {
 /* ------------------------------------------------------------------ */
 .wire-active .react-flow__edge-path {
   stroke: var(--slime) !important;
-  filter: drop-shadow(0 0 8px rgba(57,255,20,0.8));
+  filter: drop-shadow(0 0 5px rgba(54, 83, 20, 0.6));
+}
+
+/* ------------------------------------------------------------------ */
+/* Animations                                                            */
+/* ------------------------------------------------------------------ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from { transform: translate(-50%, 15px); opacity: 0; }
+  to   { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* ------------------------------------------------------------------ */
+/* UI component base classes                                            */
+/* ------------------------------------------------------------------ */
+.candle-header {
+  background: linear-gradient(180deg, rgba(21,21,27,0.5) 0%, rgba(7,7,10,0.7) 100%);
+  border-bottom: 1px solid rgba(229, 229, 229, 0.08);
+}
+
+.module-palette {
+  background: linear-gradient(180deg, rgba(10,10,14,0.8) 0%, rgba(7,7,10,0.95) 100%);
+  border-right: 1px solid rgba(229, 229, 229, 0.06);
+}
+
+.node-inspector {
+  background: linear-gradient(180deg, rgba(10,10,14,0.8) 0%, rgba(7,7,10,0.95) 100%);
+  border-left: 1px solid rgba(229, 229, 229, 0.06);
+}
+
+.output-panel {
+  background: linear-gradient(180deg, rgba(2,2,3,0.6) 0%, rgba(7,7,10,0.85) 100%);
+}
+
+.export-modal-content,
+.tombstone-modal-content {
+  background: linear-gradient(180deg, rgba(15,15,19,0.96) 0%, rgba(7,7,10,0.99) 100%);
+  border: 1px solid rgba(229, 229, 229, 0.12);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.wire-debugger {
+  background: linear-gradient(180deg, rgba(7,7,10,0.98) 0%, rgba(2,2,3,0.99) 100%);
+  border-top: 1px solid rgba(229, 229, 229, 0.08);
+}
+
+/* ------------------------------------------------------------------ */
+/* Button styles — human, not AI-perfect                               */
+/* ------------------------------------------------------------------ */
+.btn-danger {
+  background: rgba(127, 29, 29, 0.12);
+  border: 1px solid rgba(127, 29, 29, 0.25);
+  color: #e5e5e5;
+}
+
+.btn-danger:hover {
+  background: rgba(127, 29, 29, 0.2);
+  border-color: rgba(127, 29, 29, 0.4);
+}
+
+.btn-spooky {
+  background: rgba(88, 28, 135, 0.14);
+  border: 1px solid rgba(134, 25, 143, 0.3);
+  color: #e9d5ff;
+}
+
+.btn-spooky:hover {
+  background: rgba(88, 28, 135, 0.22);
+  border-color: rgba(134, 25, 143, 0.45);
+}
+
+.btn-ghost:hover {
+  background: rgba(88, 28, 135, 0.06);
+  color: var(--bone);
+}
+
+/* ------------------------------------------------------------------ */
+/* Toast variants                                                       */
+/* ------------------------------------------------------------------ */
+.toast-error {
+  background: rgba(127, 29, 29, 0.1);
+  border: 1px solid rgba(127, 29, 29, 0.35);
+}
+
+.toast-success {
+  background: rgba(54, 83, 20, 0.1);
+  border: 1px solid rgba(54, 83, 20, 0.35);
+}
+
+.toast-info {
+  background: rgba(7, 7, 10, 0.95);
+  border: 1px solid rgba(212, 212, 216, 0.12);
 }

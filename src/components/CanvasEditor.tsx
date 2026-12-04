@@ -257,22 +257,22 @@ function CanvasEditorInner() {
         <div className="halloween-particles" aria-hidden="true" />
 
         {/* ---------------------------------------------------------------- */}
-        {/* Toolbar                                                           */}
+        {/* Toolbar — Haunted Switchboard Header                             */}
         {/* ---------------------------------------------------------------- */}
         <header
           role="banner"
           aria-label="GhostPipe toolbar"
           className={cn(
           'flex items-center gap-2 px-4 h-12 flex-shrink-0 z-10',
-          'border-b border-halloween-bone/8 bg-halloween-crypt',
-          'bg-candle',
+          'border-b border-tombstone-dim/10',
+          'candle-header',
         )}>
           {/* Logo */}
           <div className="flex items-center gap-2 mr-4">
-            <span className="text-xl animate-float inline-block">👻</span>
+            <span className="text-xl animate-float inline-block text-bone/90">👻</span>
             <div>
-              <span className="text-sm font-bold text-halloween-bone tracking-tight">GhostPipe</span>
-              <span className="text-[9px] text-halloween-ash ml-1.5 hidden sm:inline font-mono">
+              <span className="text-sm font-bold text-bone tracking-tight font-display">GhostPipe</span>
+              <span className="text-[9px] text-ash ml-1.5 hidden sm:inline font-mono opacity-70">
                 Yahoo! Pipes Resurrected
               </span>
             </div>
@@ -283,8 +283,9 @@ function CanvasEditorInner() {
             value={store.graphName}
             onChange={(e) => store.setGraphName(e.target.value)}
             className={cn(
-              'bg-transparent border-b border-halloween-bone/15 focus:border-halloween-orange',
-              'text-sm text-halloween-bone/80 font-medium w-44 outline-none px-1 py-0.5 transition-colors',
+              'bg-transparent border-b border-bone-dim/15 focus:border-orange-dim',
+              'text-sm text-bone/70 font-medium w-44 outline-none px-1 py-0.5 transition-colors',
+              'font-display'
             )}
             placeholder="Name your pipe…"
           />
@@ -293,7 +294,7 @@ function CanvasEditorInner() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="sm" onClick={() => setShowTombstoneModal(true)} aria-label="Open Tombstone Gallery">
-                  <Skull size={12} aria-hidden="true" /> Gallery
+                  <Skull size={12} aria-hidden="true" className="text-bone" /> Gallery
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Load a classic pipe from the Tombstone Gallery</TooltipContent>
@@ -302,7 +303,7 @@ function CanvasEditorInner() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="sm" onClick={() => fileInputRef.current?.click()} aria-label="Import Yahoo Pipes JSON file">
-                  <Upload size={12} aria-hidden="true" /> Import
+                  <Upload size={12} aria-hidden="true" className="text-bone" /> Import
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Import a Yahoo! .pipe JSON export</TooltipContent>
@@ -312,7 +313,7 @@ function CanvasEditorInner() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="sm" onClick={handleShare} aria-label="Copy share URL">
-                  <Share2 size={12} aria-hidden="true" /> Share
+                  <Share2 size={12} aria-hidden="true" className="text-bone" /> Share
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Copy a shareable URL with the graph embedded</TooltipContent>
@@ -321,7 +322,7 @@ function CanvasEditorInner() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="sm" onClick={() => setShowExportModal(true)} aria-label="Open export options">
-                  <Download size={12} aria-hidden="true" /> Export
+                  <Download size={12} aria-hidden="true" className="text-bone" /> Export
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Export as RSS, JSON, Share URL or MCP Server</TooltipContent>
@@ -332,7 +333,7 @@ function CanvasEditorInner() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button variant="danger" size="sm" onClick={handleDeleteSelected} aria-label="Delete selected node">
-                    <Trash2 size={12} aria-hidden="true" /> Delete
+                    <Trash2 size={12} aria-hidden="true" className="text-bone" /> Delete
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>Delete selected node (or press Delete key)</TooltipContent>
@@ -348,7 +349,7 @@ function CanvasEditorInner() {
                   aria-label="Clear canvas"
                   title="Clear canvas"
                 >
-                  <RotateCcw size={12} aria-hidden="true" />
+                  <RotateCcw size={12} aria-hidden="true" className="text-bone" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Clear the entire canvas</TooltipContent>
@@ -363,8 +364,8 @@ function CanvasEditorInner() {
               className="ml-1"
             >
               {store.isRunning
-                ? <><Zap size={13} className="animate-spin" /> Brewing…</>
-                : <><Play size={13} /> Run Pipe</>
+                ? <><Zap size={13} className="animate-spin text-orange" /> Brewing…</>
+                : <><Play size={13} className="text-bone" /> Run Pipe</>
               }
             </Button>
           </div>
@@ -431,12 +432,12 @@ function CanvasEditorInner() {
             {store.nodes.length === 0 && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="text-center space-y-3 max-w-sm px-4">
-                  <div className="text-5xl animate-float inline-block">👻</div>
-                  <p className="text-lg font-bold text-halloween-bone/20">The haunted switchboard awaits</p>
-                  <p className="text-[11px] text-halloween-ash leading-relaxed">
+                  <div className="text-5xl animate-float inline-block text-bone/80">👻</div>
+                  <p className="text-lg font-bold text-bone/25">The haunted switchboard awaits</p>
+                  <p className="text-[11px] text-ash leading-relaxed">
                     Drag modules from the left, type a spell above, or summon a classic from the 🪦 Tombstone Gallery.
                   </p>
-                  <p className="text-[9px] text-halloween-ash/60 font-mono">
+                  <p className="text-[9px] text-ash/50 font-mono mt-1">
                     Press Delete to banish a selected node · Double-click a wire to sever it
                   </p>
                 </div>
@@ -457,14 +458,14 @@ function CanvasEditorInner() {
               onClose={() => store.setSelectedNodeId(null)}
             />
           ) : (
-            <div className="w-72 flex-shrink-0 border-l border-halloween-bone/8 flex flex-col bg-halloween-crypt">
-              <div className="px-4 py-3 border-b border-halloween-bone/8 flex items-center gap-2">
+            <div className="w-72 flex-shrink-0 border-l border-bone-dim/10 flex flex-col bg-crypt">
+              <div className="px-4 py-3 border-b border-bone-dim/10 flex items-center gap-2">
                 <span className="text-sm">🌙</span>
-                <p className="text-[10px] text-halloween-ash uppercase tracking-widest font-semibold">
+                <p className="text-[10px] text-ash uppercase tracking-widest font-semibold">
                   Output Feed
                 </p>
                 {outputItems.length > 0 && (
-                  <span className="ml-auto text-[9px] font-mono text-halloween-slime">
+                  <span className="ml-auto text-[9px] font-mono text-slime">
                     {outputItems.length} items
                   </span>
                 )}
@@ -483,15 +484,15 @@ function CanvasEditorInner() {
         {toast && (
           <div className={cn(
             'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-slide-up',
-            'flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium',
-            'border backdrop-blur-sm shadow-glow-lg',
-            toast.type === 'error'   && 'bg-halloween-blood/10 border-halloween-blood/40 text-halloween-blood shadow-blood-glow',
-            toast.type === 'success' && 'bg-halloween-slime/10 border-halloween-slime/40 text-halloween-slime shadow-slime-glow',
-            toast.type === 'info'    && 'bg-halloween-crypt/90 border-halloween-bone/15 text-halloween-bone/80',
+            'flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium',
+            'border backdrop-blur-sm shadow-[0_4px_12px_rgba(0,0,0,0.4)]',
+            toast.type === 'error'   && 'toast-error text-bone',
+            toast.type === 'success' && 'toast-success text-bone',
+            toast.type === 'info'    && 'toast-info text-bone/90',
           )}>
-            {toast.type === 'error' && <AlertTriangle size={14} />}
+            {toast.type === 'error' && <AlertTriangle size={14} className="text-orange" />}
             {toast.message}
-            <button onClick={() => setToast(null)} className="ml-2 opacity-60 hover:opacity-100 transition-opacity">
+            <button onClick={() => setToast(null)} className="ml-2 opacity-60 hover:opacity-100 transition-opacity text-bone">
               <X size={12} />
             </button>
           </div>

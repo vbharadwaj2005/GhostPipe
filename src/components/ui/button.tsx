@@ -10,25 +10,25 @@ const buttonVariants = cva(
     // GPU-composited active press feedback (Fitts's Law + tactile response)
     'active:scale-[0.97]',
     // Keyboard focus ring — WCAG 2.1 AA visible focus
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-halloween-orange',
-    'focus-visible:ring-offset-2 focus-visible:ring-offset-halloween-void',
-    'disabled:pointer-events-none disabled:opacity-40 select-none',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange',
+    'focus-visible:ring-offset-2 focus-visible:ring-offset-void',
+    'disabled:pointer-events-none disabled:opacity-50 select-none',
   ],
   {
     variants: {
       variant: {
         default:
-          'bg-halloween-purple hover:bg-halloween-purple/80 text-white shadow-[0_0_12px_rgba(138,43,226,0.5)] hover:shadow-[0_0_20px_rgba(138,43,226,0.8)]',
+          'bg-purple hover:bg-purple/80 text-white shadow-[0_0_12px_rgba(88,28,135,0.25)] hover:shadow-[0_0_20px_rgba(88,28,135,0.4)]',
         ghost:
-          'border border-halloween-bone/20 bg-transparent hover:bg-halloween-bone/5 text-halloween-bone/70 hover:text-halloween-bone',
+          'border border-bone/20 bg-transparent hover:bg-bone/5 text-bone/70 hover:text-bone',
         danger:
-          'bg-halloween-blood/20 border border-halloween-blood hover:bg-halloween-blood/40 text-halloween-blood',
+          'bg-blood/20 border border-blood hover:bg-blood/40 text-blood',
         success:
-          'bg-halloween-slime/20 border border-halloween-slime hover:bg-halloween-slime/40 text-halloween-slime',
+          'bg-slime/20 border border-slime hover:bg-slime/40 text-slime',
         spooky:
-          'bg-gradient-to-r from-halloween-orange to-halloween-purple text-white shadow-[0_0_16px_rgba(255,100,0,0.5)] hover:shadow-[0_0_28px_rgba(255,100,0,0.8)] hover:brightness-110',
+          'btn-spooky text-bone shadow-md hover:shadow-lg',
         outline:
-          'border border-halloween-bone/20 bg-transparent hover:border-halloween-orange/60 hover:text-halloween-orange text-halloween-bone/60',
+          'border border-bone/20 bg-transparent hover:border-orange/60 hover:text-orange text-bone/60',
       },
       size: {
         sm:      'h-7 px-3 text-[11px]',
